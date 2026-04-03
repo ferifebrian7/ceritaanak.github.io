@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lentera Pustaka | Penerbit Buku Modern & Profesional</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e67e22;
+            --light-bg: #f8f9fa;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.4s;
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Book Card - Optimized Design */
+        .book-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            transition: all var(--transition-speed);
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .book-img-container {
+            position: relative;
+            width: 100%;
+            padding-top: 133.33%; /* Rasio 3:4 */
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+        .book-img-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .book-card:hover .book-img-container img {
+            transform: scale(1.1);
+        }
+
+        .book-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        .book-card:hover .book-overlay {
+            opacity: 1;
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        .rating {
+            color: #f1c40f;
+            margin-bottom: 10px;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .preview-iframe {
+            width: 100%;
+            height: 75vh;
+            border: none;
+            border-radius: 8px;
+            background: #f1f1f1;
+        }
+
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            z-index: 1000;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="backToTop" class="btn btn-warning text-white">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-book-half me-2"></i>LENTERA PUSTAKA
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#katalog">Katalog</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container" data-aos="fade-up">
+            <h1 class="display-3 fw-bold">Menerangi Dunia Melalui Literasi</h1>
+            <p class="lead mb-4">Solusi buku cerita untuk buah hati.</p>
+            <a href="#katalog" class="btn btn-warning btn-lg px-4 py-2 text-white">Lihat Katalog</a>
+        </div>
+    </section>
+
+    <section id="katalog" class="bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Katalog Buku Terbaru</h2>
+            </div>
+
+            <div class="search-container" data-aos="fade-up">
+                <div class="input-group mb-4 shadow-sm">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                    <input type="text" id="searchInput" class="form-control border-start-0 py-2" placeholder="Cari judul buku...">
+                </div>
+            </div>
+
+            <div class="row g-4" id="bookGrid">
+                <!-- Konten dinamis dari JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Preview -->
+    <div class="modal fade" id="bookPreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalBookTitle">Preview Buku</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <iframe id="pdfViewer" class="preview-iframe" src=""></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Data Buku
+        // GANTI BAGIAN IMAGE DENGAN LINK GOOGLE DRIVE ANDA
+        const books = [
+            {
+                id: 1,
+                title: "Anak Harus Rajin Salat",
+                author: "Feri Dwi Febrianto",
+                category: "Cerita Islami",
+                rating: 5,
+                // Contoh link Google Drive
+                image: "https://drive.google.com/file/d/1iyDtdsvIVZVAFYK6tlXcA_rnPqHgz9oQ/view?usp=drive_link", 
+                pdf: "https://drive.google.com/file/d/11bslIYj0_am5DUtL_xUuZtzRZSccnyvM/view?usp=drive_link"
+            },
+            {
+                id: 2,
+                title: "Kancil yang Belajar Jujur",
+                author: "Feri Dwi Febrianto",
+                category: "Cerita Fabel",
+                rating: 5,
+                image: "https://drive.google.com/file/d/1lROTIvyMyphwE_ZqPZJ26mBYdq_0P_tk/view?usp=sharing",
+                pdf: "https://drive.google.com/file/d/1VEkers9-tJGM5W8VUYrl9jccQtDL0VBH/view?usp=sharing"
+            }
+        ];
+
+        /**
+         * FUNGSI KRUSIAL: Mengubah link Google Drive agar BISA DIBACA sebagai gambar/cover
+         */
+        function formatGoogleDriveImage(url) {
+            if (url.includes('drive.google.com')) {
+                // Ekstrak ID File dari URL
+                const regex = /\/d\/([^\/]+)/;
+                const match = url.match(regex);
+                if (match && match[1]) {
+                    // Gunakan format Thumbnail (hampir selalu berhasil untuk preview cepat)
+                    return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+                }
+            }
+            return url;
+        }
+
+        function formatGoogleDrivePDF(url) {
+            if (url.includes('drive.google.com')) {
+                return url.replace(/\/view.*|\/edit.*/, '/preview');
+            }
+            return url;
+        }
+
+        function renderBooks(data) {
+            const grid = document.getElementById('bookGrid');
+            grid.innerHTML = '';
+
+            data.forEach(book => {
+                const stars = '<i class="bi bi-star-fill"></i>'.repeat(book.rating) + 
+                              '<i class="bi bi-star"></i>'.repeat(5 - book.rating);
+
+                const card = `
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                        <div class="book-card shadow-sm">
+                            <div class="book-img-container">
+                                <span class="book-badge">${book.category}</span>
+                                <div class="book-overlay">
+                                     <button class="btn btn-light btn-sm rounded-circle" onclick="openPreview(${book.id})">
+                                        <i class="bi bi-zoom-in"></i>
+                                     </button>
+                                </div>
+                                <!-- Menggunakan fungsi formatGoogleDriveImage di sini -->
+                                <img src="${formatGoogleDriveImage(book.image)}" alt="${book.title}" 
+                                     loading="lazy"
+                                     onerror="this.src='https://via.placeholder.com/600x800?text=Cover+Tidak+Ditemukan'">
+                            </div>
+                            <div class="p-4 flex-grow-1 d-flex flex-column">
+                                <div class="rating small">${stars}</div>
+                                <h5 class="fw-bold mb-1">${book.title}</h5>
+                                <p class="text-muted small mb-3">Penulis: ${book.author}</p>
+                                <button class="btn btn-outline-warning w-100 mt-auto" onclick="openPreview(${book.id})">
+                                    <i class="bi bi-eye me-2"></i>Preview Buku
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function openPreview(id) {
+            const book = books.find(b => b.id === id);
+            const modal = new bootstrap.Modal(document.getElementById('bookPreviewModal'));
+            const viewer = document.getElementById('pdfViewer');
+            
+            document.getElementById('modalBookTitle').innerText = `Preview: ${book.title}`;
+            viewer.src = formatGoogleDrivePDF(book.pdf);
+            modal.show();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const filtered = books.filter(b => b.title.toLowerCase().includes(val));
+            renderBooks(filtered);
+        });
+
+        window.onload = () => {
+            AOS.init({ duration: 800, once: true });
+            renderBooks(books);
+        };
+    </script>
+</body>
+</html>
